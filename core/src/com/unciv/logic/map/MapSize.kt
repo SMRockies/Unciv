@@ -56,7 +56,8 @@ class MapSize private constructor(
         Small(15, 33, 21),
         Medium(20, 44, 29, 1.1f),
         Large(30, 66, 43, 1.2f, 0.0375f,0.075f),
-        Huge(40, 87, 57, 1.3f, 0.025f,0.05f);
+        Huge(40, 87, 57, 1.3f, 0.025f,0.05f),
+        Giant(50,108,71,1.45f,0.020f,0.040f);
         /* - ours are a little lighter than the original values. For reference those are:
             Civ5Duel(40,24,17),
             Civ5Tiny(56,36,25),
@@ -64,6 +65,7 @@ class MapSize private constructor(
             Civ5Medium(80,52,37),
             Civ5Large(104,64,47),
             Civ5Huge(128,80,58),
+            Civ5Giant()
          */
 
         companion object {
@@ -81,6 +83,7 @@ class MapSize private constructor(
         val Medium get() = MapSize(Predefined.Medium)
         val Large get() = MapSize(Predefined.Large)
         val Huge get() = MapSize(Predefined.Huge)
+        val Giant get() = MapSize(Predefined.Giant)
         fun names() = Predefined.entries.map { it.name }
     }
 
