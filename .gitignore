@@ -162,6 +162,11 @@ ModListCache.json
 fonts/
 maps/
 mods/
+!android/assets/mods/
+android/assets/mods/*
+!android/assets/mods/UEM/
+!android/assets/mods/UEM/jsons/
+!android/assets/mods/UEM/jsons/*.json
 MultiplayerGames/
 music/
 SaveFiles/

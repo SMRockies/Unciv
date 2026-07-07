@@ -1,0 +1,8 @@
+[
+    {
+        "name": "Railway Station",
+        "cost": 300,
+        "maintenance": 3,
+        "requiredTech": "Railroads"
+    }
+]

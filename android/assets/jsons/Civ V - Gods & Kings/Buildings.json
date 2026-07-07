@@ -72,7 +72,7 @@
 		"requiredTech": "Archery",
 		"quote": "'It is not so much for its beauty that the forest makes a claim upon men's hearts, as for that subtle something, that quality of air, that emanation from old trees, that so wonderfully changes and renews a weary spirit.' - Robert Louis Stevenson"
 	},
-	// Column 2
+	
 	{
 		"name": "Stone Works",
 		"happiness": 1,
@@ -212,9 +212,7 @@
 		// "Requires [Honor]" in BNW
 	},
 
-	// Classical Era
-
-	// Column 3
+	
 	{
 		"name": "Lighthouse",
 		"cost": 75,
@@ -288,7 +286,7 @@
 		"requiredTech": "Construction",
 		"quote": "'Regard your soldiers as your children, and they will follow you into the deepest valleys; look on them as your own beloved sons, and they will stand by you even unto death.' - Sun Tzu"
 	},
-	// Column 4
+	
 	{
 		"name": "Temple",
 		"faith": 2,

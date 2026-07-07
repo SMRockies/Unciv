@@ -1,0 +1,12 @@
+{
+    "modUrl": "https://github.com/SMRockies/Unciv",
+    "defaultBranch": "uem-v1-foundation",
+    "author": "SMRockies",
+    "topics": [
+        "Gameplay",
+        "Expansion"
+    ],
+    "uniques": [
+        "Mod requires [Civ V - Gods & Kings]"
+    ]
+}

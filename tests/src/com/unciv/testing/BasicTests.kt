@@ -13,10 +13,12 @@ import com.unciv.models.ruleset.unique.Unique
 import com.unciv.models.ruleset.unique.UniqueParameterType
 import com.unciv.models.ruleset.unique.UniqueType
 import com.unciv.models.ruleset.unit.BaseUnit
+import com.unciv.models.stats.INamed
 import com.unciv.models.stats.Stat
 import com.unciv.models.stats.Stats
 import com.unciv.models.translations.getPlaceholderParameters
 import com.unciv.models.translations.getPlaceholderText
+import com.unciv.ui.screens.civilopediascreen.CivilopediaCategories
 import com.unciv.utils.DebugUtils
 import com.unciv.utils.DefaultLogBackend
 import com.unciv.utils.Log
@@ -62,6 +64,31 @@ class BasicTests {
     fun rulesetLoadingWorks() {
         Assert.assertTrue("This test will only pass when the jsons can be loaded",
             ruleset.buildings.isNotEmpty()
+        )
+    }
+
+    @Test
+    fun uemLoadsRailwayStationAsExtensionMod() {
+        RulesetCache.loadRulesets(consoleMode = true, noMods = false)
+
+        val baseRuleset = RulesetCache[BaseRuleset.Civ_V_GnK.fullName]!!
+        val uem = RulesetCache["UEM"]
+        Assert.assertNotNull("UEM should load from mods/UEM/jsons as an extension mod", uem)
+        Assert.assertFalse("UEM should not be a base ruleset", uem!!.modOptions.isBaseRuleset)
+        Assert.assertTrue("UEM's Buildings.json should define Railway Station", uem.buildings.containsKey("Railway Station"))
+
+        val combinedRuleset = RulesetCache.getComplexRuleset(linkedSetOf("UEM"), BaseRuleset.Civ_V_GnK.fullName)
+        Assert.assertTrue("Combined ruleset should retain all Gods & Kings buildings",
+            combinedRuleset.buildings.keys.containsAll(baseRuleset.buildings.keys)
+        )
+        Assert.assertTrue("Combined ruleset should include Railway Station",
+            combinedRuleset.buildings.containsKey("Railway Station")
+        )
+
+        val civilopediaBuildings = CivilopediaCategories.Building.getCategoryIterator(combinedRuleset, null)
+        Assert.assertTrue("Civilopedia Buildings category should not disappear", civilopediaBuildings.isNotEmpty())
+        Assert.assertTrue("Railway Station should appear in Civilopedia Buildings",
+            civilopediaBuildings.any { (it as? INamed)?.name == "Railway Station" }
         )
     }
 
