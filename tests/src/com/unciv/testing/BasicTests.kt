@@ -7,6 +7,7 @@ import com.unciv.UncivGame
 import com.unciv.logic.GameInfo
 import com.unciv.models.metadata.BaseRuleset
 import com.unciv.models.metadata.GameSettings
+import com.unciv.models.ruleset.Building
 import com.unciv.models.ruleset.Ruleset
 import com.unciv.models.ruleset.RulesetCache
 import com.unciv.models.ruleset.unique.Unique
@@ -90,6 +91,15 @@ class BasicTests {
         Assert.assertTrue("Railway Station should appear in Civilopedia Buildings",
             civilopediaBuildings.any { (it as? INamed)?.name == "Railway Station" }
         )
+
+        // Regression check: verify core properties
+        val station = combinedRuleset.buildings["Railway Station"]!!
+        Assert.assertEquals("Railway Station requiredTech should be Railroads",
+            "Railroads", station.requiredTech)
+        Assert.assertEquals("Railway Station cost should be 300",
+            300, station.cost)
+        Assert.assertEquals("Railway Station maintenance should be 3",
+            3, station.maintenance)
     }
 
     @Test

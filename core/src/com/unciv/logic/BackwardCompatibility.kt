@@ -5,6 +5,7 @@ import com.unciv.logic.city.CityConstructions
 import com.unciv.logic.civilization.diplomacy.DiplomacyFlags
 import com.unciv.logic.civilization.diplomacy.DiplomacyManager
 import com.unciv.logic.civilization.managers.TechManager
+import com.unciv.logic.map.tile.RoadStatus
 import com.unciv.models.ruleset.ModOptions
 import com.unciv.models.ruleset.PerpetualConstruction
 import com.unciv.models.ruleset.Ruleset
@@ -39,6 +40,7 @@ object BackwardCompatibility {
         removeTechAndPolicies()
         updateMissingStartingEra()
         migrateCivID()
+        migrateRoadStatusToBooleanFields()
     }
 
     fun GameInfo.migrateCivID() {
@@ -100,6 +102,16 @@ object BackwardCompatibility {
                     tile.improvementIsPillaged = false
                 }
             }
+    }
+
+    /** Sprint 3.4 — Populate boolean transport fields from legacy roadStatus enum.
+     *  Old saves only have roadStatus; new saves serialize the booleans directly.
+     *  Invariant: Railroad implies Road (hasRoad=true, hasRailroad=true). */
+    private fun GameInfo.migrateRoadStatusToBooleanFields() {
+        for (tile in tileMap.values) {
+            tile.hasRoad = tile.roadStatus != RoadStatus.None
+            tile.hasRailroad = tile.roadStatus == RoadStatus.Railroad
+        }
     }
 
     private fun GameInfo.removeMissingLastSeenImprovements() {

@@ -79,7 +79,11 @@ class Tile : IsPartOfGameInfoSerialization {
 
     var roadStatus = RoadStatus.None
 
+    var hasRoad = false
+    var hasRailroad = false
+
     var roadIsPillaged = false
+    var railroadIsPillaged = false
     private var roadOwner: String = "" // either who last built the road or last owner of tile
 
     @Transient private var roadOwnerObject: Civilization? = null
@@ -244,7 +248,10 @@ class Tile : IsPartOfGameInfoSerialization {
         cloneImprovementQueue.addAll(improvementQueue)
         toReturn.improvementIsPillaged = improvementIsPillaged
         toReturn.roadStatus = roadStatus
+        toReturn.hasRoad = hasRoad
+        toReturn.hasRailroad = hasRailroad
         toReturn.roadIsPillaged = roadIsPillaged
+        toReturn.railroadIsPillaged = railroadIsPillaged
         toReturn.roadOwner = roadOwner
         toReturn.hasBottomLeftRiver = hasBottomLeftRiver
         toReturn.hasBottomRightRiver = hasBottomRightRiver
@@ -1066,6 +1073,14 @@ class Tile : IsPartOfGameInfoSerialization {
     fun setRoadStatus(newRoadStatus: RoadStatus, creatingCivInfo: Civilization?) {
         roadStatus = newRoadStatus
         roadIsPillaged = false
+
+        // Synchronize boolean transport fields — these will replace roadStatus in future sprints
+        hasRailroad = (newRoadStatus == RoadStatus.Railroad)
+        hasRoad = (newRoadStatus != RoadStatus.None)
+
+        if (newRoadStatus == RoadStatus.None)
+            railroadIsPillaged = false
+
         val currentOwner = getOwner()
         if (newRoadStatus == RoadStatus.None && owningCity == null)
             getRoadOwner()?.neutralRoads?.remove(this.position)
